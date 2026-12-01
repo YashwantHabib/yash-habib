@@ -5,4 +5,149 @@ export const meta = {
     featured: true
 }
 
-# Random isn't Random?
+# Random Isn't Random
+
+We use the word random quite casually when writing code.
+
+Need a random number? Call `Math.random()`. Need a random position? Generate one. Need a random puzzle? Shuffle some values and hope for the best.
+
+But here's something interesting: computers aren't particularly good at being random.
+
+Most of the randomness we use in everyday programming isn't truly random at all. It's pseudorandom.
+
+And understanding that little distinction makes some pretty interesting things possible.
+
+## So, what is pseudorandomness?
+
+A computer is designed to follow instructions. Given the same inputs and the same conditions, it should produce the same outputs.
+
+True randomness doesn't quite fit into that idea.
+
+Instead, computers use algorithms to generate sequences of numbers that *look* random. These are called pseudorandom numbers.
+
+The numbers aren't actually unpredictable. They're generated through mathematical operations, following a specific algorithm.
+
+For example, in JavaScript:
+
+```js
+const value = Math.random();
+
+console.log(value);
+```
+
+Every time you run this, you get a number between 0 (inclusive) and 1 (exclusive).
+
+It looks random, and for many everyday use cases, that's perfectly fine.
+
+But there's a catch: the underlying process is deterministic.
+
+## Enter the seed
+
+A seed is simply an initial value used to start a pseudorandom number generator.
+
+Think of it as the starting point of a sequence.
+
+If you use the same seed with the same generator, you'll get the same sequence of numbers.
+
+For example, imagine a generator that produces:
+
+```text
+Seed: 42
+
+0.73
+0.12
+0.89
+0.34
+0.56
+```
+
+Run it again with the same seed and the same algorithm, and you'll get exactly the same sequence.
+
+Change the seed, and you get a different sequence.
+
+This is what makes seeded randomness so useful. You get the variety of randomness without losing the ability to reproduce it.
+
+## A tiny example
+
+JavaScript's built-in `Math.random()` doesn't let us provide our own seed.
+
+So, let's use a small seeded generator instead:
+
+```js
+function mulberry32(seed) {
+  return function () {
+    let t = seed += 0x6D2B79F5;
+
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+```
+
+Now we can create a generator with a specific seed:
+
+```js
+const random = mulberry32(42);
+
+console.log(random());
+console.log(random());
+console.log(random());
+```
+
+Create another generator with the same seed, and it will produce the same three numbers.
+
+That's the magic of seeded randomness.
+
+## Why does this matter?
+
+This becomes especially interesting when you're building things procedurally.
+
+Imagine generating a puzzle.
+
+You want every player to get a different puzzle, but you also want to be able to recreate a particular one later.
+
+Without a seed, you'd have to store the entire generated puzzle.
+
+With a seed, you can store a tiny number and use the same generation algorithm to recreate it.
+
+The same idea works for:
+
+- Procedurally generated maps.
+- Randomized levels and puzzles.
+- World generation in games.
+- Reproducible simulations.
+- Testing and debugging.
+
+A seed essentially becomes an identifier for a particular generated outcome, provided the algorithm and its inputs remain unchanged.
+
+## The interesting part: reproducibility
+
+One of my favourite things about seeded randomness is how useful it becomes when debugging.
+
+Imagine someone reports a bug in a procedurally generated level.
+
+Instead of trying to generate the same level again by chance, you can ask for its seed.
+
+Run the generator with that seed, and you're back at the same starting point.
+
+You can inspect the output, reproduce the issue, and work on fixing it.
+
+This is particularly useful when randomness is involved in multiple stages of generation. You can make the entire process reproducible instead of chasing a bug that may never appear again.
+
+Of course, the same seed alone isn't always enough. You also need the same generator implementation, inputs, and execution conditions.
+
+## Random, but repeatable
+
+I think that's what makes pseudorandomness so interesting.
+
+It gives us something that behaves randomly while remaining predictable when we need it to be.
+
+We can create different worlds, puzzles, and experiences without having to sacrifice reproducibility.
+
+So the next time you generate something random in code, remember that there might be a little more going on behind that one function call.
+
+Random isn't always random.
+
+Sometimes, it's just a very clever sequence waiting for its seed.
