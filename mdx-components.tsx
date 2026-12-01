@@ -1,6 +1,7 @@
 import React, { ComponentPropsWithoutRef } from 'react';
 import Link from 'next/link';
 import { highlight } from 'sugar-high';
+import MdxImage from './components/mdx/MdxImage';
 
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
 type ParagraphProps = ComponentPropsWithoutRef<'p'>;
@@ -10,12 +11,13 @@ type AnchorProps = ComponentPropsWithoutRef<'a'>;
 type BlockquoteProps = ComponentPropsWithoutRef<'blockquote'>;
 
 const components = {
+  MdxImage: MdxImage,
   h1: (props: HeadingProps) => (
     <h1 className="text-xl text-zinc-200 font-mono pt-12 mt-6 mb-0" {...props} />
   ),
   h2: (props: HeadingProps) => (
     <h2
-      className="text-sm text-zinc-200 font-mono mt-6 mb-3"
+      className="text-l text-zinc-200  hover:text-zinc-50 dark:underline dark:underline-offset-2 decoration-zinc-600 hover:decoration-zinc-400 decoration-wavy font-mono mt-6 mb-3"
       {...props}
     />
   ),
@@ -83,7 +85,7 @@ const components = {
   },
   code: ({ children, ...props }: ComponentPropsWithoutRef<'code'>) => {
     const codeHTML = highlight(children as string);
-    return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />;
+    return <code  dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} className="text-sm text-zinc-200 font-mono bg-fuchsia-950" />;
   },
   Table: ({ data }: { data: { headers: string[]; rows: string[][] } }) => (
     <table>
