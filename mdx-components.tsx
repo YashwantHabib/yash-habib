@@ -113,6 +113,9 @@ const components = {
       {...props}
     />
   ),
+hr: () => (
+  <div className="my-10 border-t border-dashed border-neutral-400" />
+),
 };
 
 declare global {
