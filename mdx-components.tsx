@@ -2,7 +2,10 @@ import React, { ComponentPropsWithoutRef } from 'react';
 import Link from 'next/link';
 import { highlight } from 'sugar-high';
 import MdxImage from './components/mdx/MdxImage';
+import { Press_Start_2P } from "next/font/google";
+import { SeedLab, WorldMap } from "./components/mdx/random-demos";
 
+const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"] });
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
 type ParagraphProps = ComponentPropsWithoutRef<'p'>;
 type ListProps = ComponentPropsWithoutRef<'ul'>;
@@ -11,19 +14,24 @@ type AnchorProps = ComponentPropsWithoutRef<'a'>;
 type BlockquoteProps = ComponentPropsWithoutRef<'blockquote'>;
 
 const components = {
+  SeedLab,
+  WorldMap,
   MdxImage: MdxImage,
   h1: (props: HeadingProps) => (
-    <h1 className="text-xl text-zinc-200 font-mono pt-12 mt-6 mb-0" {...props} />
+    <h1
+    className={`${pixel.className} text-lg sm:text-xl leading-relaxed uppercase text-yellow-300 [text-shadow:3px_3px_0_#be185d] pt-12 mt-6 mb-0`}
+    {...props}
+  />
   ),
   h2: (props: HeadingProps) => (
-    <h2
-      className="text-l text-zinc-200  hover:text-zinc-50 dark:underline dark:underline-offset-2 decoration-zinc-600 hover:decoration-zinc-400 decoration-wavy font-mono mt-6 mb-3"
+    <h3
+      className="text-base text-zinc-200 font-mono mt-4 mb-3 before:content-['['] after:content-[']'] before:text-pink-400 after:text-pink-400 "
       {...props}
     />
   ),
   h3: (props: HeadingProps) => (
     <h3
-      className="tex-base text-zinc-200 font-mono mt-4 mb-3"
+      className="text-base text-zinc-200 font-mono mt-4 mb-3"
       {...props}
     />
   ),
@@ -52,7 +60,9 @@ const components = {
   ),
   a: ({ href, children, ...props }: AnchorProps) => {
     const className =
-      'text-sm text-zinc-200 font-mono  hover:text-zinc-50 dark:underline dark:underline-offset-2 decoration-zinc-600 hover:decoration-zinc-400 decoration-wavy';
+  "font-mono text-sm text-teal-300 no-underline " +
+  "before:content-['['] after:content-[']'] before:text-pink-400 after:text-pink-400 " +
+  "hover:bg-teal-300 hover:text-zinc-900 focus-visible:bg-teal-300 focus-visible:text-zinc-900";
     if (href?.startsWith('/')) {
       return (
         <Link href={href} className={className} {...props}>
