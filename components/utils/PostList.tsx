@@ -13,11 +13,11 @@ export async function PostList({ onlyFeatured = false }: PostListProps) {
   }
 
   return (
-    <ul className="text-sm text-zinc-200 font-mono list-disc mt-5 pl-5 space-y-1">
+    <ul className="text-sm text-zinc-200 font-mono list-disc mt-1 pl-5 space-y-1">
       {posts.map((post) => (
         <li key={post.slug} className="pl-1">
           <a 
-            className="text-sm text-zinc-200 font-mono hover:text-zinc-50 dark:underline dark:underline-offset-2 decoration-zinc-600 hover:decoration-zinc-400 decoration-wavy"
+            className ="font-mono text-sm text-teal-300 no-underline before:content-['['] after:content-[']'] before:text-pink-400 after:text-pink-400 hover:bg-teal-300 hover:text-zinc-900 focus-visible:bg-teal-300 focus-visible:text-zinc-900"
             href={`/journal/${post.slug}`}
           >
             {post.title}

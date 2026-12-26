@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -27,10 +28,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-stone-900">
+      <body className="min-h-full flex flex-col bg-slate-950">
         <div className="mx-auto flex w-full max-w-2xl flex-col px-6 py-16">
           {children}
         </div>
+        {/* <Script src="/space.js" strategy="afterInteractive" /> */}
+        <Script src="/runner.js" strategy="afterInteractive" />
+        {/* <Script src="/seasons.js" strategy="afterInteractive" /> */}
+        {/* <Script src="/plane.js" strategy="afterInteractive" /> */}
       </body>
     </html>
   );
